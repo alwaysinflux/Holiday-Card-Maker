@@ -2096,12 +2096,15 @@
       <div class="base-url-box">
         <label class="control-label" for="editorBaseUrlInput">Hosted Card URL (required when sharing from preview/blob)</label>
         <div class="base-url-row">
-          <input type="text" id="editorBaseUrlInput" placeholder="https://your-site.netlify.app/" />
+          <input type="text" id="editorBaseUrlInput" placeholder="https://username.github.io/repo/" />
           <button type="button" class="btn-secondary" id="editorSaveBaseUrlBtn">Save URL</button>
         </div>
       </div>
       <div class="base-url-warning" id="editorBaseUrlWarning" style="display: none;" role="alert"></div>
-      <button type="button" class="btn-primary" id="createShareBtn" style="margin-top: 12px;">Create share link</button>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px;">
+        <button type="button" class="btn-primary" id="createShareBtn">Create share link</button>
+        <a class="btn-secondary" id="openShareLinkBtn" href="#" target="_blank" rel="noopener noreferrer" style="display: none; text-decoration: none; align-items: center;">Open share link</a>
+      </div>
       <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
       <div class="share-output" id="shareOutput">
         <input type="text" id="shareUrlInput" readonly aria-label="Shareable card link" />
@@ -2125,7 +2128,7 @@
         All imported contacts and send statuses stay strictly in this browser's <code>localStorage</code>. Recipients opening a <code>#card=</code> link can never see your list.
       </p>
       <div class="base-url-row">
-        <input type="text" id="hubBaseUrlInput" placeholder="https://your-site.netlify.app/" aria-label="Hosted Card URL" />
+        <input type="text" id="hubBaseUrlInput" placeholder="https://username.github.io/repo/" aria-label="Hosted Card URL" />
         <button type="button" class="btn-primary" id="hubSaveBaseUrlBtn">Save URL</button>
       </div>
       <div class="base-url-warning" id="hubBaseUrlWarning" style="display: none;" role="alert"></div>
@@ -2298,7 +2301,7 @@
     (function () {
       "use strict";
 
-      /* 6 Finalized Jokes (VERBATIM) */
+      /* Finalized Jokes (VERBATIM) */
       const JOKES = [
         {
           label: "1. Grandma & the Firefighters (Wellness checks)",
@@ -2329,6 +2332,31 @@
           label: "6. The Lighted Bush",
           setup: "Our youngest asked if we could put blinking lights on the bushes out front for Chrismukkah.",
           punchline: 'Grandpa stared out the window and said, "Absolutely not. Last time our family got involved with a lighted bush, we spent 40 years in the desert."'
+        },
+        {
+          label: "7. The Wi-Fi Smart Tree",
+          setup: 'We bought a Wi-Fi "smart" Christmas tree this year so turning on the lights would be effortless.',
+          punchline: "Turns out it only takes an app, two-factor authentication, 47 terms of service, and a 20-minute firmware update. Grandpa got bored, flipped the breaker, and reminded us the 1984 extension cord never needed a password."
+        },
+        {
+          label: "8. Voice-Activated Tree",
+          setup: "We got a voice-activated Christmas tree this year to keep things simple.",
+          punchline: "Nothing says holiday spirit like watching Grandpa argue with a pine tree while the teens film it for the group chat."
+        },
+        {
+          label: "9. Some Assembly Required Bike",
+          setup: "On Christmas Eve, three generations teamed up to assemble the kids' new bike.",
+          punchline: 'Grandpa threw out the manual, Dad watched a YouTube tutorial at 2x speed, and the teens asked AI to identify the parts. The bike looks great—we\'re just calling those four leftover bolts "bonus hardware."'
+        },
+        {
+          label: "10. The Home Depot Tree",
+          setup: 'Grandpa insisted we cut down our own Christmas tree this year "the old-fashioned way."',
+          punchline: "Twenty minutes and one dull handsaw later, the manager politely asked us to leave the Home Depot garden center."
+        },
+        {
+          label: "11. 4:47 AM",
+          setup: "Everyone says there's nothing sweeter than kids waking you up on Christmas morning.",
+          punchline: 'Clearly they\'ve never opened their eyes at 4:47 AM to tiny Victorian ghosts hovering two inches from their nose, whispering, "It\'s morning."'
         }
       ];
 
@@ -2382,6 +2410,7 @@
       const fromInput = document.getElementById("fromInput");
 
       const createShareBtn = document.getElementById("createShareBtn");
+      const openShareLinkBtn = document.getElementById("openShareLinkBtn");
       const shareStatus = document.getElementById("shareStatus");
       const shareOutput = document.getElementById("shareOutput");
       const shareUrlInput = document.getElementById("shareUrlInput");
@@ -2435,7 +2464,7 @@
       const SEND_METHODS = ["WhatsApp", "Text Message", "Email", "Skip / Not Sending"];
       const STATUS_OPTIONS = ["Not Sent", "Ready to Send", "Sent", "Replied", "Skip"];
 
-      /* Exact 10 Message Library Templates */
+      /* Message Library Templates (synced to all 11 jokes) */
       const MESSAGE_LIBRARY = [
         {
           name: "Standard Warm Greeting",
@@ -2486,10 +2515,34 @@
           jokeIndex: 5
         },
         {
-          name: "All 6 Jokes (Text Edition)",
-          subject: "Happy Chrismukkah + 6 Holiday Laughs!",
-          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers. Happy Chanukah and Merry Christmas (Happy Chrismukkah!) Here are our 6 Chrismukkah laughs: (1) Grandma was frying latkes just as the turkey came out. The smoke alarm announced dinner, and then we heard sirens. The firefighters put out the pan and stayed for seconds. We thought Grandma was embarrassed—until she slipped the captain her number and asked if they do "wellness checks" on Friday nights, or if she has to burn something first. (2) Grandpa promised this year\'s holiday light display would be "small and tasteful." Anyway, a Delta pilot just taxied down our driveway and asked which gate to use. (3) Dad wore his new sweater to Midnight Mass: blinking lights, a menorah on the front and a mystery button. "What does this do?" he asked. It played "Dreidel, Dreidel" at full volume in the middle of "Silent Night." The choir joined in by the second verse. (4) Same sweater, encore version: He found out during "Silent Night" when it blasted "Dreidel, Dreidel" at full volume. The choir joined in by the second verse, and now Midnight Mass officially has an encore. (5) Grandma knitted everyone a Chrismukkah sweater and said not to worry if it didn\'t fit. "Dinner will fix that." She was right—by dessert, we were dangerously close to crop-top territory. (6) Our youngest asked if we could put blinking lights on the bushes out front for Chrismukkah. Grandpa stared out the window and said, "Absolutely not. Last time our family got involved with a lighted bush, we spent 40 years in the desert." {CardLink} — {SignOff}',
-          jokeIndex: 0
+          name: "Joke 7: The Wi-Fi Smart Tree",
+          subject: "Happy Chrismukkah — Smart Tree!",
+          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers! Today\'s joke: We bought a Wi-Fi "smart" Christmas tree this year so turning on the lights would be effortless. Turns out it only takes an app, two-factor authentication, 47 terms of service, and a 20-minute firmware update. Grandpa got bored, flipped the breaker, and reminded us the 1984 extension cord never needed a password. {CardLink} — {SignOff}',
+          jokeIndex: 6
+        },
+        {
+          name: "Joke 8: Voice-Activated Tree",
+          subject: "Happy Chrismukkah — Voice-Activated Tree!",
+          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s joke: We got a voice-activated Christmas tree this year to keep things simple. Nothing says holiday spirit like watching Grandpa argue with a pine tree while the teens film it for the group chat. {CardLink} — {SignOff}',
+          jokeIndex: 7
+        },
+        {
+          name: "Joke 9: Some Assembly Required Bike",
+          subject: "Happy Chrismukkah — Bonus Hardware!",
+          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers! Today\'s joke: On Christmas Eve, three generations teamed up to assemble the kids\' new bike. Grandpa threw out the manual, Dad watched a YouTube tutorial at 2x speed, and the teens asked AI to identify the parts. The bike looks great—we\'re just calling those four leftover bolts "bonus hardware." {CardLink} — {SignOff}',
+          jokeIndex: 8
+        },
+        {
+          name: "Joke 10: The Home Depot Tree",
+          subject: "Happy Chrismukkah — Cutting Down the Tree!",
+          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers! Today\'s holiday joke: Grandpa insisted we cut down our own Christmas tree this year "the old-fashioned way." Twenty minutes and one dull handsaw later, the manager politely asked us to leave the Home Depot garden center. {CardLink} — {SignOff}',
+          jokeIndex: 9
+        },
+        {
+          name: "Joke 11: 4:47 AM",
+          subject: "Happy Chrismukkah — Christmas Morning!",
+          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s holiday joke: Everyone says there\'s nothing sweeter than kids waking you up on Christmas morning. Clearly they\'ve never opened their eyes at 4:47 AM to tiny Victorian ghosts hovering two inches from their nose, whispering, "It\'s morning." {CardLink} — {SignOff}',
+          jokeIndex: 10
         },
         {
           name: "Custom Message",
@@ -3453,11 +3506,23 @@
 
           const delBtn = el("button", "btn-sm btn-danger", "Delete");
           delBtn.type = "button";
+          let delArmed = false;
+          let delTimer = null;
           delBtn.addEventListener("click", () => {
-            if (!confirm("Remove " + (c.greetingName || c.firstName) + " from your saved list?")) return;
+            if (!delArmed) {
+              delArmed = true;
+              delBtn.textContent = "Confirm delete";
+              delTimer = setTimeout(() => {
+                delArmed = false;
+                delBtn.textContent = "Delete";
+              }, 4000);
+              return;
+            }
+            clearTimeout(delTimer);
             hubState.contacts = hubState.contacts.filter((x) => x.id !== c.id);
             saveHubState();
             renderHub();
+            showToast((c.greetingName || c.firstName) + " removed.");
           });
           actions.appendChild(delBtn);
 
@@ -3518,18 +3583,27 @@
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy());
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
         }
-        return Promise.resolve(fallbackCopy());
+        return Promise.resolve(fallbackCopy(text));
 
-        function fallbackCopy() {
-          shareUrlInput.focus();
-          shareUrlInput.select();
+        function fallbackCopy(val) {
+          const ta = document.createElement("textarea");
+          ta.value = val;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
           try {
-            return document.execCommand("copy");
+            ok = document.execCommand("copy");
           } catch (e) {
-            return false;
+            ok = false;
           }
+          document.body.removeChild(ta);
+          return ok;
         }
       }
 
@@ -3637,6 +3711,8 @@
         const { url, hasBase } = buildShareUrl();
         shareUrlInput.value = url;
         shareOutput.classList.add("is-visible");
+        openShareLinkBtn.href = url;
+        openShareLinkBtn.style.display = hasBase ? "inline-flex" : "none";
         if (!hasBase) {
           shareStatus.textContent = "Hosted Card URL not set — only the #card= suffix is shown above. Paste your live https:// URL first so recipients can open it.";
           return;
@@ -3808,6 +3884,7 @@
         const choice = bulkMsgSelect.value;
         const jIdx = mapMessageChoiceToJokeIndex(choice);
         hubState.contacts.forEach((c) => {
+          // Only update active (non-skipped) contacts
           if (c.sendMethod !== "Skip / Not Sending" && c.status !== "Skip") {
             c.messageChoice = choice;
             c.cardJokeIndex = jIdx;
@@ -3818,24 +3895,56 @@
         showToast("Applied message choice to all active contacts.");
       });
 
+      /* Export updated CSV with personalized Card URLs */
       exportCsvBtn.addEventListener("click", exportUpdatedCsv);
 
+      /* Copy all personalized Card URLs to clipboard */
       copyAllUrlsBtn.addEventListener("click", () => {
         if (!getEffectiveBaseUrl()) {
           showToast("Save your Hosted Card URL above before copying all links!");
           hubBaseUrlInput.focus();
           return;
         }
-        const urls = hubState.contacts.map((c) => (c.greetingName || c.firstName) + ": " + buildContactCardUrl(c).url).join("\n");
-        copyText(urls).then((ok) => showToast(ok ? "All Card URLs copied!" : "Could not copy URLs."));
+        if (hubState.contacts.length === 0) {
+          showToast("No contacts loaded to copy.");
+          return;
+        }
+        const lines = hubState.contacts.map(
+          (c) => (c.greetingName || c.firstName || "Friend") + ": " + buildContactCardUrl(c).url
+        );
+        copyText(lines.join("\n")).then((ok) => {
+          showToast(ok ? "Copied all personalized Card URLs!" : "Could not copy Card URLs.");
+        });
       });
 
+      let clearArmed = false;
+      let clearTimer = null;
       clearListBtn.addEventListener("click", () => {
-        if (!confirm("Clear your entire saved Send List from this browser? This cannot be undone.")) return;
+        if (!clearArmed) {
+          clearArmed = true;
+          clearListBtn.textContent = "Click again to confirm clear";
+          clearTimer = setTimeout(() => {
+            clearArmed = false;
+            clearListBtn.textContent = "Clear saved list";
+          }, 4000);
+          return;
+        }
+        clearTimeout(clearTimer);
+        clearArmed = false;
+        clearListBtn.textContent = "Clear saved list";
         hubState.contacts = [];
         saveHubState();
         renderHub();
         showToast("Saved Send List cleared.");
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (tryLoadFromHash()) {
+          toInput.value = state.to;
+          messageInput.value = state.message;
+          fromInput.value = state.from;
+          renderCard();
+        }
       });
 
       window.addEventListener("resize", () => {
