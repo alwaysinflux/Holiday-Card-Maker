@@ -794,6 +794,411 @@
     }
 
     /* ============================================================
+       HINT CAPTolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg) translateZ(1px);
+      background: linear-gradient(165deg, var(--cover-top) 0%, var(--cover-bottom) 100%);
+      border-radius: 10px 4px 4px 10px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.48),
+        inset -16px 0 24px -14px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Inside Right Cream Cardstock Page */
+    .card-inside-right {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: translateZ(-1px);
+      background: var(--cream-bg);
+      color: var(--cream-ink);
+      border-radius: 4px 10px 10px 4px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.48),
+        inset 16px 0 22px -14px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BULLETPROOF ANTI-BLEED-THROUGH VISIBILITY RULE */
+    .card-book:not(.is-open) .card-inside-right {
+      visibility: hidden;
+      transition: visibility 0s linear 0.78s;
+    }
+
+    .card-book.is-open .card-inside-right {
+      visibility: visible;
+      transition: visibility 0s linear 0s;
+    }
+
+    /* High contrast face outlines */
+    body.high-contrast .face-cover,
+    body.high-contrast .face-inside-left,
+    body.high-contrast .card-inside-right {
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       SNOW DOTS LAYER (DECORATIVE SVG)
+       ============================================================ */
+    .snow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body.high-contrast .snow-svg {
+      display: none;
+    }
+
+    /* ============================================================
+       DOUBLE GOLD FRAMES (COVER, INSIDE LEFT, INSIDE RIGHT)
+       ============================================================ */
+    .frame-outer {
+      position: absolute;
+      inset: 3.2%;
+      border: 2px solid var(--gold-bright);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .frame-inner {
+      position: absolute;
+      inset: 4.3%;
+      border: 1px solid var(--gold-mid);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cream-frame-outer {
+      position: absolute;
+      inset: 3.4%;
+      border: 1px solid var(--gold-hairline);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cream-frame-inner {
+      position: absolute;
+      inset: 4.5%;
+      border: 1px solid var(--gold-hairline);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    body.high-contrast .frame-outer,
+    body.high-contrast .cream-frame-outer {
+      border: 2.5px solid #ffdf59;
+    }
+
+    body.high-contrast .frame-inner,
+    body.high-contrast .cream-frame-inner {
+      border: 1px solid #ffdf59;
+    }
+
+    /* Understated geometric gold corner diamonds */
+    .corner-accent {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .corner-tl { top: calc(3.2% - 2.5px); left: calc(3.2% - 2.5px); }
+    .corner-tr { top: calc(3.2% - 2.5px); right: calc(3.2% - 2.5px); }
+    .corner-bl { bottom: calc(3.2% - 2.5px); left: calc(3.2% - 2.5px); }
+    .corner-br { bottom: calc(3.2% - 2.5px); right: calc(3.2% - 2.5px); }
+
+    /* ============================================================
+       FRONT COVER CONTENT & BALANCED ZONES
+       ============================================================ */
+    .cover-content {
+      position: absolute;
+      inset: 4.8%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4% 5% 3%;
+      text-align: center;
+    }
+
+    .cover-upper-zone {
+      width: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 2.2%, 14px);
+    }
+
+    .cover-kicker {
+      margin: 0;
+      font-size: clamp(0.72rem, calc(var(--page-w) * 0.041), 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--kicker-ink);
+      line-height: 1.2;
+    }
+
+    .cover-artwork {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 5%, 28px);
+      padding: 2px 0;
+    }
+
+    .art-svg {
+      display: block;
+      height: calc(var(--page-h) * 0.21);
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .cover-photo-wrap {
+      display: none;
+      width: calc(var(--page-w) * 0.44);
+      height: calc(var(--page-h) * 0.24);
+      border: 2px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 3px;
+      background: rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .cover-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .face-cover.has-photo .art-svg {
+      display: none;
+    }
+
+    .face-cover.has-photo .cover-photo-wrap {
+      display: block;
+    }
+
+    /* Crisp horizontal gold divider with tiny centered 8-point star */
+    .gold-star-divider {
+      width: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: clamp(8px, 3%, 16px) 0 0;
+      flex: 0 0 auto;
+    }
+
+    .gold-star-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .gold-star-divider .line-left {
+      background: linear-gradient(90deg, rgba(232, 198, 109, 0.08), var(--gold-bright));
+    }
+
+    .gold-star-divider .line-right {
+      background: linear-gradient(90deg, var(--gold-bright), rgba(232, 198, 109, 0.08));
+    }
+
+    /* Lower joke zone: hugs joke box naturally with equal breathing room */
+    .cover-lower-zone {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4% 6.5%;
+    }
+
+    .cover-joke-box {
+      width: 100%;
+      height: auto;
+      background: var(--plaque-bg);
+      border: 1px solid var(--plaque-border);
+      border-top: 1.5px solid var(--gold-bright);
+      border-bottom: 1.5px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 0.85em 1.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-joke-text {
+      margin: 0;
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.38;
+      text-align: center;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      font-size: 18px;
+    }
+
+    .bottom-flourish {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 2px;
+      opacity: 0.9;
+    }
+
+    .bottom-flourish .mini-line {
+      width: 24px;
+      height: 1px;
+      background: var(--gold-mid);
+    }
+
+    .bottom-flourish .mini-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+    }
+
+    /* ============================================================
+       INSIDE LEFT MEDALLION WATERMARK
+       ============================================================ */
+    .medallion-svg {
+      position: relative;
+      z-index: 3;
+      width: 68%;
+      height: auto;
+      opacity: 0.3;
+    }
+
+    body.high-contrast .medallion-svg {
+      opacity: 0.55;
+    }
+
+    /* ============================================================
+       INSIDE RIGHT CREAM PAGE CONTENT
+       ============================================================ */
+    .inside-content {
+      position: absolute;
+      inset: 5%;
+      z-index: 4;
+      padding: 7% 8%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cream-ink);
+    }
+
+    .inside-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .inside-punchline {
+      margin: 0;
+      width: 100%;
+      font-size: 1em;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--cream-ink);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .cream-divider {
+      width: 64%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0.95em auto;
+      flex-shrink: 0;
+    }
+
+    .cream-divider .line {
+      flex: 1;
+      height: 1px;
+      background: var(--gold-hairline);
+    }
+
+    .cream-divider .diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-mid);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .inside-to {
+      margin: 0 0 0.65em;
+      width: 100%;
+      font-size: 0.9em;
+      font-weight: 600;
+      line-height: 1.36;
+      color: var(--inside-sig);
+      word-wrap: break-word;
+    }
+
+    .inside-to:empty {
+      display: none;
+    }
+
+    .inside-message {
+      margin: 0;
+      width: 100%;
+      font-size: 0.93em;
+      font-weight: 400;
+      line-height: 1.42;
+      color: var(--cream-ink);
+      white-space: pre-line;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* MANDATORY full blank line between Your message and From */
+    .inside-from {
+      margin: 1.55em 0 0;
+      width: 100%;
+      font-size: 0.9em;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--inside-sig);
+      word-wrap: break-word;
+    }
+
+    /* ============================================================
        HINT CAPTION & QUIET HELPER NOTE BELOW CARD
        ============================================================ */
     .card-hint {
