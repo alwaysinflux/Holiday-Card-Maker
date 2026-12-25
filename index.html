@@ -794,411 +794,6 @@
     }
 
     /* ============================================================
-       HINT CAPTolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: rotateY(180deg) translateZ(1px);
-      background: linear-gradient(165deg, var(--cover-top) 0%, var(--cover-bottom) 100%);
-      border-radius: 10px 4px 4px 10px;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.48),
-        inset -16px 0 24px -14px rgba(0, 0, 0, 0.52);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Inside Right Cream Cardstock Page */
-    .card-inside-right {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      transform: translateZ(-1px);
-      background: var(--cream-bg);
-      color: var(--cream-ink);
-      border-radius: 4px 10px 10px 4px;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.48),
-        inset 16px 0 22px -14px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* BULLETPROOF ANTI-BLEED-THROUGH VISIBILITY RULE */
-    .card-book:not(.is-open) .card-inside-right {
-      visibility: hidden;
-      transition: visibility 0s linear 0.78s;
-    }
-
-    .card-book.is-open .card-inside-right {
-      visibility: visible;
-      transition: visibility 0s linear 0s;
-    }
-
-    /* High contrast face outlines */
-    body.high-contrast .face-cover,
-    body.high-contrast .face-inside-left,
-    body.high-contrast .card-inside-right {
-      box-shadow: none;
-    }
-
-    /* ============================================================
-       SNOW DOTS LAYER (DECORATIVE SVG)
-       ============================================================ */
-    .snow-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    body.high-contrast .snow-svg {
-      display: none;
-    }
-
-    /* ============================================================
-       DOUBLE GOLD FRAMES (COVER, INSIDE LEFT, INSIDE RIGHT)
-       ============================================================ */
-    .frame-outer {
-      position: absolute;
-      inset: 3.2%;
-      border: 2px solid var(--gold-bright);
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .frame-inner {
-      position: absolute;
-      inset: 4.3%;
-      border: 1px solid var(--gold-mid);
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .cream-frame-outer {
-      position: absolute;
-      inset: 3.4%;
-      border: 1px solid var(--gold-hairline);
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .cream-frame-inner {
-      position: absolute;
-      inset: 4.5%;
-      border: 1px solid var(--gold-hairline);
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    body.high-contrast .frame-outer,
-    body.high-contrast .cream-frame-outer {
-      border: 2.5px solid #ffdf59;
-    }
-
-    body.high-contrast .frame-inner,
-    body.high-contrast .cream-frame-inner {
-      border: 1px solid #ffdf59;
-    }
-
-    /* Understated geometric gold corner diamonds */
-    .corner-accent {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      background: var(--gold-bright);
-      transform: rotate(45deg);
-      pointer-events: none;
-      z-index: 3;
-    }
-    .corner-tl { top: calc(3.2% - 2.5px); left: calc(3.2% - 2.5px); }
-    .corner-tr { top: calc(3.2% - 2.5px); right: calc(3.2% - 2.5px); }
-    .corner-bl { bottom: calc(3.2% - 2.5px); left: calc(3.2% - 2.5px); }
-    .corner-br { bottom: calc(3.2% - 2.5px); right: calc(3.2% - 2.5px); }
-
-    /* ============================================================
-       FRONT COVER CONTENT & BALANCED ZONES
-       ============================================================ */
-    .cover-content {
-      position: absolute;
-      inset: 4.8%;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4% 5% 3%;
-      text-align: center;
-    }
-
-    .cover-upper-zone {
-      width: 100%;
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(6px, 2.2%, 14px);
-    }
-
-    .cover-kicker {
-      margin: 0;
-      font-size: clamp(0.72rem, calc(var(--page-w) * 0.041), 1.32rem);
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--kicker-ink);
-      line-height: 1.2;
-    }
-
-    .cover-artwork {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(10px, 5%, 28px);
-      padding: 2px 0;
-    }
-
-    .art-svg {
-      display: block;
-      height: calc(var(--page-h) * 0.21);
-      width: auto;
-      flex-shrink: 0;
-    }
-
-    .cover-photo-wrap {
-      display: none;
-      width: calc(var(--page-w) * 0.44);
-      height: calc(var(--page-h) * 0.24);
-      border: 2px solid var(--gold-bright);
-      border-radius: 12px;
-      padding: 3px;
-      background: rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-
-    .cover-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: 8px;
-    }
-
-    .face-cover.has-photo .art-svg {
-      display: none;
-    }
-
-    .face-cover.has-photo .cover-photo-wrap {
-      display: block;
-    }
-
-    /* Crisp horizontal gold divider with tiny centered 8-point star */
-    .gold-star-divider {
-      width: 82%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: clamp(8px, 3%, 16px) 0 0;
-      flex: 0 0 auto;
-    }
-
-    .gold-star-divider .line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-    }
-
-    .gold-star-divider .line-left {
-      background: linear-gradient(90deg, rgba(232, 198, 109, 0.08), var(--gold-bright));
-    }
-
-    .gold-star-divider .line-right {
-      background: linear-gradient(90deg, var(--gold-bright), rgba(232, 198, 109, 0.08));
-    }
-
-    /* Lower joke zone: hugs joke box naturally with equal breathing room */
-    .cover-lower-zone {
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 4% 6.5%;
-    }
-
-    .cover-joke-box {
-      width: 100%;
-      height: auto;
-      background: var(--plaque-bg);
-      border: 1px solid var(--plaque-border);
-      border-top: 1.5px solid var(--gold-bright);
-      border-bottom: 1.5px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 0.85em 1.05em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cover-joke-text {
-      margin: 0;
-      color: #ffffff;
-      font-weight: 600;
-      line-height: 1.38;
-      text-align: center;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      font-size: 18px;
-    }
-
-    .bottom-flourish {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding-top: 2px;
-      opacity: 0.9;
-    }
-
-    .bottom-flourish .mini-line {
-      width: 24px;
-      height: 1px;
-      background: var(--gold-mid);
-    }
-
-    .bottom-flourish .mini-diamond {
-      width: 6px;
-      height: 6px;
-      background: var(--gold-bright);
-      transform: rotate(45deg);
-    }
-
-    /* ============================================================
-       INSIDE LEFT MEDALLION WATERMARK
-       ============================================================ */
-    .medallion-svg {
-      position: relative;
-      z-index: 3;
-      width: 68%;
-      height: auto;
-      opacity: 0.3;
-    }
-
-    body.high-contrast .medallion-svg {
-      opacity: 0.55;
-    }
-
-    /* ============================================================
-       INSIDE RIGHT CREAM PAGE CONTENT
-       ============================================================ */
-    .inside-content {
-      position: absolute;
-      inset: 5%;
-      z-index: 4;
-      padding: 7% 8%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--cream-ink);
-    }
-
-    .inside-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .inside-punchline {
-      margin: 0;
-      width: 100%;
-      font-size: 1em;
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--cream-ink);
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .cream-divider {
-      width: 64%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 0.95em auto;
-      flex-shrink: 0;
-    }
-
-    .cream-divider .line {
-      flex: 1;
-      height: 1px;
-      background: var(--gold-hairline);
-    }
-
-    .cream-divider .diamond {
-      width: 6px;
-      height: 6px;
-      background: var(--gold-mid);
-      transform: rotate(45deg);
-      flex-shrink: 0;
-    }
-
-    .inside-to {
-      margin: 0 0 0.65em;
-      width: 100%;
-      font-size: 0.9em;
-      font-weight: 600;
-      line-height: 1.36;
-      color: var(--inside-sig);
-      word-wrap: break-word;
-    }
-
-    .inside-to:empty {
-      display: none;
-    }
-
-    .inside-message {
-      margin: 0;
-      width: 100%;
-      font-size: 0.93em;
-      font-weight: 400;
-      line-height: 1.42;
-      color: var(--cream-ink);
-      white-space: pre-line;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    /* MANDATORY full blank line between Your message and From */
-    .inside-from {
-      margin: 1.55em 0 0;
-      width: 100%;
-      font-size: 0.9em;
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--inside-sig);
-      word-wrap: break-word;
-    }
-
-    /* ============================================================
        HINT CAPTION & QUIET HELPER NOTE BELOW CARD
        ============================================================ */
     .card-hint {
@@ -2501,15 +2096,12 @@
       <div class="base-url-box">
         <label class="control-label" for="editorBaseUrlInput">Hosted Card URL (required when sharing from preview/blob)</label>
         <div class="base-url-row">
-          <input type="text" id="editorBaseUrlInput" placeholder="https://username.github.io/repo/" />
+          <input type="text" id="editorBaseUrlInput" placeholder="https://your-site.netlify.app/" />
           <button type="button" class="btn-secondary" id="editorSaveBaseUrlBtn">Save URL</button>
         </div>
       </div>
       <div class="base-url-warning" id="editorBaseUrlWarning" style="display: none;" role="alert"></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px;">
-        <button type="button" class="btn-primary" id="createShareBtn">Create share link</button>
-        <a class="btn-secondary" id="openShareLinkBtn" href="#" target="_blank" rel="noopener noreferrer" style="display: none; text-decoration: none; align-items: center;">Open share link</a>
-      </div>
+      <button type="button" class="btn-primary" id="createShareBtn" style="margin-top: 12px;">Create share link</button>
       <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
       <div class="share-output" id="shareOutput">
         <input type="text" id="shareUrlInput" readonly aria-label="Shareable card link" />
@@ -2533,7 +2125,7 @@
         All imported contacts and send statuses stay strictly in this browser's <code>localStorage</code>. Recipients opening a <code>#card=</code> link can never see your list.
       </p>
       <div class="base-url-row">
-        <input type="text" id="hubBaseUrlInput" placeholder="https://username.github.io/repo/" aria-label="Hosted Card URL" />
+        <input type="text" id="hubBaseUrlInput" placeholder="https://your-site.netlify.app/" aria-label="Hosted Card URL" />
         <button type="button" class="btn-primary" id="hubSaveBaseUrlBtn">Save URL</button>
       </div>
       <div class="base-url-warning" id="hubBaseUrlWarning" style="display: none;" role="alert"></div>
@@ -2706,7 +2298,7 @@
     (function () {
       "use strict";
 
-      /* Finalized Jokes (VERBATIM) */
+      /* 6 Finalized Jokes (VERBATIM) */
       const JOKES = [
         {
           label: "1. Grandma & the Firefighters (Wellness checks)",
@@ -2737,31 +2329,6 @@
           label: "6. The Lighted Bush",
           setup: "Our youngest asked if we could put blinking lights on the bushes out front for Chrismukkah.",
           punchline: 'Grandpa stared out the window and said, "Absolutely not. Last time our family got involved with a lighted bush, we spent 40 years in the desert."'
-        },
-        {
-          label: "7. The Wi-Fi Smart Tree",
-          setup: 'We bought a Wi-Fi "smart" Christmas tree this year so turning on the lights would be effortless.',
-          punchline: "Turns out it only takes an app, two-factor authentication, 47 terms of service, and a 20-minute firmware update. Grandpa got bored, flipped the breaker, and reminded us the 1984 extension cord never needed a password."
-        },
-        {
-          label: "8. Voice-Activated Tree",
-          setup: "We got a voice-activated Christmas tree this year to keep things simple.",
-          punchline: "Nothing says holiday spirit like watching Grandpa argue with a pine tree while the teens film it for the group chat."
-        },
-        {
-          label: "9. Some Assembly Required Bike",
-          setup: "On Christmas Eve, three generations teamed up to assemble the kids' new bike.",
-          punchline: 'Grandpa threw out the manual, Dad watched a YouTube tutorial at 2x speed, and the teens asked AI to identify the parts. The bike looks great—we\'re just calling those four leftover bolts "bonus hardware."'
-        },
-        {
-          label: "10. The Home Depot Tree",
-          setup: 'Grandpa insisted we cut down our own Christmas tree this year "the old-fashioned way."',
-          punchline: "Twenty minutes and one dull handsaw later, the manager politely asked us to leave the Home Depot garden center."
-        },
-        {
-          label: "11. 4:47 AM",
-          setup: "Everyone says there's nothing sweeter than kids waking you up on Christmas morning.",
-          punchline: 'Clearly they\'ve never opened their eyes at 4:47 AM to tiny Victorian ghosts hovering two inches from their nose, whispering, "It\'s morning."'
         }
       ];
 
@@ -2815,7 +2382,6 @@
       const fromInput = document.getElementById("fromInput");
 
       const createShareBtn = document.getElementById("createShareBtn");
-      const openShareLinkBtn = document.getElementById("openShareLinkBtn");
       const shareStatus = document.getElementById("shareStatus");
       const shareOutput = document.getElementById("shareOutput");
       const shareUrlInput = document.getElementById("shareUrlInput");
@@ -2890,16 +2456,40 @@
           jokeIndex: 0
         },
         {
-          name: "Joke 10: The Home Depot Tree",
-          subject: "Happy Chrismukkah — Cutting Down the Tree!",
-          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers! Today\'s holiday joke: Grandpa insisted we cut down our own Christmas tree this year "the old-fashioned way." Twenty minutes and one dull handsaw later, the manager politely asked us to leave the Home Depot garden center. {CardLink} — {SignOff}',
-          jokeIndex: 9
+          name: "Joke 2: Grandpa's Holiday Lights",
+          subject: "Happy Chrismukkah — Holiday Lights!",
+          template: 'Hi {GreetingName}, Happy Chanukah and Merry Christmas! Today\'s Chrismukkah joke: Grandpa promised this year\'s holiday light display would be "small and tasteful." Anyway, a Delta pilot just taxied down our driveway and asked which gate to use. {CardLink} — {SignOff}',
+          jokeIndex: 1
         },
         {
-          name: "Joke 11: 4:47 AM",
-          subject: "Happy Chrismukkah — Christmas Morning!",
-          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s holiday joke: Everyone says there\'s nothing sweeter than kids waking you up on Christmas morning. Clearly they\'ve never opened their eyes at 4:47 AM to tiny Victorian ghosts hovering two inches from their nose, whispering, "It\'s morning." {CardLink} — {SignOff}',
-          jokeIndex: 10
+          name: "Joke 3: Midnight Mass Sweater (Classic)",
+          subject: "Happy Chrismukkah — Midnight Mass!",
+          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s joke: Dad wore his new sweater to Midnight Mass: blinking lights, a menorah on the front and a mystery button. "What does this do?" he asked. It played "Dreidel, Dreidel" at full volume in the middle of "Silent Night." The choir joined in by the second verse. {CardLink} — {SignOff}',
+          jokeIndex: 2
+        },
+        {
+          name: "Joke 4: Midnight Mass Sweater (Encore)",
+          subject: "Happy Chrismukkah — Midnight Mass Encore!",
+          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s joke: Dad wore his new sweater to Midnight Mass: blinking lights, a menorah on the front and a mystery button. "What does this do?" he asked. He found out during "Silent Night" when it blasted "Dreidel, Dreidel" at full volume. The choir joined in by the second verse, and now Midnight Mass officially has an encore. {CardLink} — {SignOff}',
+          jokeIndex: 3
+        },
+        {
+          name: "Joke 5: Grandma's Sweater",
+          subject: "Happy Chrismukkah — Holiday Dinner!",
+          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers! Today\'s joke: Grandma knitted everyone a Chrismukkah sweater and said not to worry if it didn\'t fit. "Dinner will fix that." She was right—by dessert, we were dangerously close to crop-top territory. {CardLink} — {SignOff}',
+          jokeIndex: 4
+        },
+        {
+          name: "Joke 6: The Lighted Bush",
+          subject: "Happy Chrismukkah — The Lighted Bush!",
+          template: 'Hi {GreetingName}, Happy Chrismukkah! Today\'s joke: Our youngest asked if we could put blinking lights on the bushes out front for Chrismukkah. Grandpa stared out the window and said, "Absolutely not. Last time our family got involved with a lighted bush, we spent 40 years in the desert." {CardLink} — {SignOff}',
+          jokeIndex: 5
+        },
+        {
+          name: "All 6 Jokes (Text Edition)",
+          subject: "Happy Chrismukkah + 6 Holiday Laughs!",
+          template: 'Hi {GreetingName}, Wishing you light, laughter, love, and lots of leftovers. Happy Chanukah and Merry Christmas (Happy Chrismukkah!) Here are our 6 Chrismukkah laughs: (1) Grandma was frying latkes just as the turkey came out. The smoke alarm announced dinner, and then we heard sirens. The firefighters put out the pan and stayed for seconds. We thought Grandma was embarrassed—until she slipped the captain her number and asked if they do "wellness checks" on Friday nights, or if she has to burn something first. (2) Grandpa promised this year\'s holiday light display would be "small and tasteful." Anyway, a Delta pilot just taxied down our driveway and asked which gate to use. (3) Dad wore his new sweater to Midnight Mass: blinking lights, a menorah on the front and a mystery button. "What does this do?" he asked. It played "Dreidel, Dreidel" at full volume in the middle of "Silent Night." The choir joined in by the second verse. (4) Same sweater, encore version: He found out during "Silent Night" when it blasted "Dreidel, Dreidel" at full volume. The choir joined in by the second verse, and now Midnight Mass officially has an encore. (5) Grandma knitted everyone a Chrismukkah sweater and said not to worry if it didn\'t fit. "Dinner will fix that." She was right—by dessert, we were dangerously close to crop-top territory. (6) Our youngest asked if we could put blinking lights on the bushes out front for Chrismukkah. Grandpa stared out the window and said, "Absolutely not. Last time our family got involved with a lighted bush, we spent 40 years in the desert." {CardLink} — {SignOff}',
+          jokeIndex: 0
         },
         {
           name: "Custom Message",
@@ -3863,23 +3453,11 @@
 
           const delBtn = el("button", "btn-sm btn-danger", "Delete");
           delBtn.type = "button";
-          let delArmed = false;
-          let delTimer = null;
           delBtn.addEventListener("click", () => {
-            if (!delArmed) {
-              delArmed = true;
-              delBtn.textContent = "Confirm delete";
-              delTimer = setTimeout(() => {
-                delArmed = false;
-                delBtn.textContent = "Delete";
-              }, 4000);
-              return;
-            }
-            clearTimeout(delTimer);
+            if (!confirm("Remove " + (c.greetingName || c.firstName) + " from your saved list?")) return;
             hubState.contacts = hubState.contacts.filter((x) => x.id !== c.id);
             saveHubState();
             renderHub();
-            showToast((c.greetingName || c.firstName) + " removed.");
           });
           actions.appendChild(delBtn);
 
@@ -3940,27 +3518,18 @@
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy());
         }
-        return Promise.resolve(fallbackCopy(text));
+        return Promise.resolve(fallbackCopy());
 
-        function fallbackCopy(val) {
-          const ta = document.createElement("textarea");
-          ta.value = val;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          let ok = false;
+        function fallbackCopy() {
+          shareUrlInput.focus();
+          shareUrlInput.select();
           try {
-            ok = document.execCommand("copy");
+            return document.execCommand("copy");
           } catch (e) {
-            ok = false;
+            return false;
           }
-          document.body.removeChild(ta);
-          return ok;
         }
       }
 
@@ -4068,8 +3637,6 @@
         const { url, hasBase } = buildShareUrl();
         shareUrlInput.value = url;
         shareOutput.classList.add("is-visible");
-        openShareLinkBtn.href = url;
-        openShareLinkBtn.style.display = hasBase ? "inline-flex" : "none";
         if (!hasBase) {
           shareStatus.textContent = "Hosted Card URL not set — only the #card= suffix is shown above. Paste your live https:// URL first so recipients can open it.";
           return;
@@ -4241,34 +3808,34 @@
         const choice = bulkMsgSelect.value;
         const jIdx = mapMessageChoiceToJokeIndex(choice);
         hubState.contacts.forEach((c) => {
-      let clearArmed = false;
-      let clearTimer = null;
-      clearListBtn.addEventListener("click", () => {
-        if (!clearArmed) {
-          clearArmed = true;
-          clearListBtn.textContent = "Click again to confirm clear";
-          clearTimer = setTimeout(() => {
-            clearArmed = false;
-            clearListBtn.textContent = "Clear saved list";
-          }, 4000);
+          if (c.sendMethod !== "Skip / Not Sending" && c.status !== "Skip") {
+            c.messageChoice = choice;
+            c.cardJokeIndex = jIdx;
+          }
+        });
+        saveHubState();
+        renderHub();
+        showToast("Applied message choice to all active contacts.");
+      });
+
+      exportCsvBtn.addEventListener("click", exportUpdatedCsv);
+
+      copyAllUrlsBtn.addEventListener("click", () => {
+        if (!getEffectiveBaseUrl()) {
+          showToast("Save your Hosted Card URL above before copying all links!");
+          hubBaseUrlInput.focus();
           return;
         }
-        clearTimeout(clearTimer);
-        clearArmed = false;
-        clearListBtn.textContent = "Clear saved list";
+        const urls = hubState.contacts.map((c) => (c.greetingName || c.firstName) + ": " + buildContactCardUrl(c).url).join("\n");
+        copyText(urls).then((ok) => showToast(ok ? "All Card URLs copied!" : "Could not copy URLs."));
+      });
+
+      clearListBtn.addEventListener("click", () => {
+        if (!confirm("Clear your entire saved Send List from this browser? This cannot be undone.")) return;
         hubState.contacts = [];
         saveHubState();
         renderHub();
         showToast("Saved Send List cleared.");
-      });
-
-      window.addEventListener("hashchange", () => {
-        if (tryLoadFromHash()) {
-          toInput.value = state.to;
-          messageInput.value = state.message;
-          fromInput.value = state.from;
-          renderCard();
-        }
       });
 
       window.addEventListener("resize", () => {
